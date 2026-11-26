@@ -1,0 +1,203 @@
+<html>
+<head>
+<title>Student Registration</title>
+<style>
+.error {
+    color: red;
+    font-weight: bold;
+    margin-left: 10px;
+    white-space: nowrap;
+}
+</style>
+</head>
+<body>
+<h1 align="center">STUDENT REGISTRATION FORM</h1>
+<form onsubmit="return validateForm()">
+<table border="1" width="800" align="center">
+<tr>
+<td>FIRST NAME:</td>
+<td>
+<input type="text" id="fname"
+oninput="clearError('fnameError')">
+<span id="fnameError" class="error"></span>
+</td>
+</tr>
+<tr>
+<td>LAST NAME:</td>
+<td><input type="text" id="lname"></td>
+</tr>
+<tr>
+<td>EMAIL ID:</td>
+<td>
+<input type="text" id="email"
+oninput="clearError('emailError')">
+<span id="emailError" class="error"></span>
+</td>
+</tr>
+<tr>
+<td>DOB:</td>
+<td><input type="date" id="dob"></td>
+</tr>
+<tr>
+<td>MOBILE NUMBER:</td>
+<td>
+<input type="text" id="mobile"
+oninput="clearError('mobileError')">
+<span id="mobileError" class="error"></span>
+</td>
+</tr>
+<tr>
+<td>GENDER:</td>
+<td>
+<input type="radio" name="gender" value="Male">Male
+<input type="radio" name="gender" value="Female">Female
+</td>
+</tr>
+<tr>
+<td>ADDRESS:</td>
+<td><textarea rows="3" cols="25"></textarea></td>
+</tr>
+<tr>
+<td>CITY:</td>
+<td><input type="text" name="city"></td>
+</tr>
+<tr>
+<td>PIN CODE:</td>
+<td><input type="number" name="pin"></td>
+</tr>
+<tr>
+<td>COUNTRY:</td>
+<td><input type="text" name="country"></td>
+</tr>
+<tr>
+<td>HOBBIES:</td>
+<td>
+<input type="checkbox">Dancing
+<input type="checkbox">Singing
+<input type="checkbox">Painting
+<input type="checkbox">Other
+</td>
+</tr>
+<tr>
+<td>QUALIFICATION:</td>
+<td>
+<table border="1" width="100%">
+<tr>
+<th>SL NO</th>
+<th>EXAMINATION</th>
+<th>BOARD</th>
+<th>PERCENTAGE</th>
+<th>YEAR OF PASSING</th>
+</tr>
+<tr>
+<td>1</td>
+<td>Class X</td>
+<td><input type="text"></td>
+<td><input type="number"></td>
+<td><input type="number"></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Class XII</td>
+<td><input type="text"></td>
+<td><input type="number"></td>
+<td><input type="number"></td>
+</tr>
+<tr>
+<td>3</td>
+<td>DEGREE</td>
+<td><input type="text"></td>
+<td><input type="number"></td>
+<td><input type="number"></td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td>COURSE APPLIED FOR:</td>
+<td>
+<input type="radio" name="course" value="MCA">MCA
+<input type="radio" name="course" value="M.Tech">M.Tech
+<input type="radio" name="course" value="M.Sc">M.Sc
+<input type="radio" name="course" value="Ph.D">Ph.D
+<input type="radio" name="course" value="MA English">MA English
+</td>
+</tr>
+<tr>
+<td>PASSWORD:</td>
+<td><input type="password" id="password"></td>
+</tr>
+<tr>
+<td>DATE OF TC:</td>
+<td><input type="date" id="tc"></td>
+</tr>
+<tr>
+<td colspan="2" align="center">
+<input type="submit" value="SUBMIT">
+<input type="reset" value="RESET">
+</td>
+</tr>
+</table>
+</form>
+<script>
+function clearError(errorId) {
+    document.getElementById(errorId).innerHTML = "";
+}
+function validateForm() {
+let name = document.getElementById("fname").value.trim();
+let email = document.getElementById("email").value.trim();
+let mobile = document.getElementById("mobile").value.trim();
+let valid = true;
+    clearError("fnameError");
+    clearError("emailError");
+    clearError("mobileError");
+
+    if (name === "") {
+        document.getElementById("fnameError").innerHTML =
+        "Enter a name";
+        valid = false;
+    }
+    else if (!/^[A-Za-z ]+$/.test(name)) {
+        document.getElementById("fnameError").innerHTML =
+        "Enter a valid name";
+        valid = false;
+    }
+
+    if (email === "") {
+        document.getElementById("emailError").innerHTML =
+        "Enter an email";
+        valid = false;
+    }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById("emailError").innerHTML =
+        "Enter a valid email";
+        valid = false;
+    }
+
+    if (mobile === "") {
+        document.getElementById("mobileError").innerHTML =
+        "Enter mobile number";
+        valid = false;
+    }
+    else if (!/^[6-9][0-9]{9}$/.test(mobile)) {
+        document.getElementById("mobileError").innerHTML =
+        "Enter a valid 10 digit mobile number";
+        valid = false;
+    }
+    if (valid) {
+        alert("Form submitted successfully!");
+    }
+
+    return valid;
+}
+
+document.querySelector("input[type='reset']").addEventListener("click", function() {
+    clearError("fnameError");
+    clearError("emailError");
+    clearError("mobileError");
+});
+
+</script>
+
+</body>
+</html>j
