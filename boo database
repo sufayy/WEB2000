@@ -1,0 +1,10 @@
+CREATE DATABASE library;
+
+USE library;
+
+CREATE TABLE book_details (
+    book_no INT PRIMARY KEY,
+    title VARCHAR(100),
+    edition VARCHAR(50),
+    publisher VARCHAR(100)
+);
